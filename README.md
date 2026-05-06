@@ -1,6 +1,56 @@
-# Installing the HeyReach CLI
+# HeyReach CLI
 
-The HeyReach CLI lets you manage campaigns, leads, inboxes, and more directly from your terminal or through an LLM coding assistant.
+The HeyReach CLI lets you manage your HeyReach workspace directly from your terminal or through an LLM coding assistant. You can control campaigns, leads, lead lists, inboxes, LinkedIn accounts, webhooks, and workspace settings — all without leaving the command line.
+
+The CLI also ships with a built-in **AI skill** that teaches LLM coding assistants (Claude Code, Cursor, Windsurf, Copilot, and others) how to use HeyReach. Once installed, you can instruct your AI assistant in plain language and it will issue the right CLI commands on your behalf.
+
+---
+
+## Quick Start
+
+**1. Install the CLI**
+
+macOS (Homebrew):
+```bash
+brew tap heyreach/heyreach && brew install heyreach
+```
+
+Windows (Scoop):
+```powershell
+scoop bucket add heyreach https://github.com/heyreach/heyreach-scoop && scoop install heyreach
+```
+
+Linux / macOS (one-liner):
+```bash
+curl -sfL https://github.com/heyreach/heyreach-cli-releases/releases/latest/download/install.sh | bash
+```
+
+> See [full installation instructions](#installation) for all platforms and manual download options.
+
+**2. Authenticate**
+
+```bash
+export HEYREACH_API_KEY=YOUR_API_KEY   # macOS / Linux
+$env:HEYREACH_API_KEY="YOUR_API_KEY"   # Windows PowerShell
+
+heyreach auth check
+```
+
+Find your API key in the HeyReach app under **Settings → API Keys**.
+
+**3. Install the AI skill** *(optional — for LLM assistant integration)*
+
+```bash
+# Claude Code
+heyreach skill install --tool claude-code --global
+
+# All tools at once
+heyreach skill install --all
+```
+
+> See [full skill installation instructions](#install-the-ai-skill-for-your-llm-tool) for all supported tools and options.
+
+After installing the skill in Claude Code, type `/heyreach` inside a Claude Code session to activate it.
 
 ---
 
@@ -204,6 +254,56 @@ heyreach skill install --all
 
 ```bash
 heyreach skill install --list
+```
+
+---
+
+## Examples
+
+Use `--help` on any command or subcommand to see all available flags and options, for example `heyreach campaigns --help` or `heyreach campaigns list --help`.
+
+**List your campaigns (paginated)**
+
+```bash
+heyreach campaigns list --page 1 --page-size 10
+```
+
+**Get stats for a specific campaign over a date range**
+
+```bash
+heyreach stats by-campaign --campaign-id 4821 --start-date 2025-01-01 --end-date 2025-01-31
+```
+
+**Add leads to a campaign**
+
+```bash
+heyreach campaigns add-leads --campaign-id 4821 --linkedin-url https://www.linkedin.com/in/janedoe --first-name Jane --last-name Doe --custom-field role=CTO --custom-field company=Acme
+```
+
+**List recent inbox conversations**
+
+```bash
+heyreach inbox conversations --page 1 --page-size 20
+```
+
+**Look up which campaigns a lead is part of**
+
+```bash
+heyreach campaigns campaigns-for-lead --linkedin-url https://www.linkedin.com/in/johndoe
+```
+
+---
+
+## Documentation
+
+Full documentation for every command and resource type is available in [docs.md](./docs.md).
+
+For a quick reference at any time, append `--help` to any command:
+
+```bash
+heyreach --help
+heyreach campaigns --help
+heyreach campaigns list --help
 ```
 
 ---
