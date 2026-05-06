@@ -11,7 +11,7 @@ The HeyReach CLI lets you manage campaigns, leads, inboxes, and more directly fr
 **Option A — Homebrew (recommended)**
 
 ```bash
-brew tap heyreach/heyreach-homebrew
+brew tap heyreach/heyreach
 brew install heyreach
 ```
 
