@@ -1,6 +1,6 @@
 # HeyReach CLI
 
-The HeyReach CLI lets you manage your HeyReach workspace directly from your terminal or through an LLM coding assistant. You can control campaigns, leads, lead lists, inboxes, LinkedIn accounts, webhooks, and workspace settings — all without leaving the command line.
+The HeyReach CLI lets you manage your HeyReach workspace directly from your terminal or through an LLM coding assistant. You can control campaigns, leads, lead lists, the blacklist, inboxes, LinkedIn accounts, webhooks, and workspace settings — all without leaving the command line.
 
 The CLI also ships with a built-in **AI skill** that teaches LLM coding assistants (Claude Code, Cursor, Windsurf, Copilot, and others) how to use HeyReach. Once installed, you can instruct your AI assistant in plain language and it will issue the right CLI commands on your behalf.
 
