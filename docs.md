@@ -294,6 +294,40 @@ Retrieves analytics data for the workspace. This includes overall stats for the 
 
 Similar to `stats overall` but provides more detailed data on a day by day basis for given campaigns.
 
+### Blacklist
+
+The blacklist is a workspace-wide exclusion list of leads (people) and companies. Blacklisted leads are never contacted by any campaign in the workspace, and leads working at a blacklisted company are excluded as well. Leads can be identified by LinkedIn member ID, LinkedIn profile URL, email address or full name; companies by LinkedIn company URL or name. Entries added by URL or email first go through a matching phase where HeyReach resolves them to an actual LinkedIn profile or company. Each entry has a `matchingStatus`:
+
+```
+Matching - The entry is still being resolved to a LinkedIn profile or company
+Matched - The entry was resolved and is actively excluding a specific profile or company
+NotFound - The entry could not be resolved. Name-only entries still exclude leads by case-insensitive name match
+```
+
+`heyreach blacklist leads`
+
+List blacklisted leads in a paginated fashion. You can filter by a search keyword (name, profile URL or email) and by matching status.
+
+`heyreach blacklist companies`
+
+List blacklisted companies in a paginated fashion. You can filter by a search keyword (name or URL) and by matching status.
+
+`heyreach blacklist add-leads`
+
+Add one or more leads to the blacklist. Use `--profile-urls`, `--emails` or `--linkedin-ids` to add one entry per value, or `--body` with a JSON `leads` array to combine several identifiers (linkedInProfileId, profileUrl, email, fullName) for the same person. A LinkedIn member ID matches exactly and skips the matching phase. The response reports how many entries were added, duplicates, validation errors, and the entry ID for every input so it can be removed later.
+
+`heyreach blacklist add-companies`
+
+Add one or more companies to the blacklist. Use `--urls` or `--names` to add one entry per value, or `--body` with a JSON `companies` array to combine url and name for the same company.
+
+`heyreach blacklist remove-leads`
+
+Remove leads from the blacklist by blacklist entry ID (as returned by `blacklist leads` or `blacklist add-leads`).
+
+`heyreach blacklist remove-companies`
+
+Remove companies from the blacklist by blacklist entry ID (as returned by `blacklist companies` or `blacklist add-companies`).
+
 ### Webhooks
 
 Webhooks are a system for sending programmatic notifications when events occur in HeyReach. Users can set up webhook listeners and provide the URL so HeyReach sends automatic updates to that URL.
